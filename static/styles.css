@@ -1,0 +1,731 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --gold: #ffe39a;
+  --pink: #ff83c8;
+  --background: #100b24;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  overflow: hidden;
+  place-items: center;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 43%, rgb(104 47 91 / 38%), transparent 53%),
+    radial-gradient(ellipse at 12% 90%, rgb(50 47 91 / 30%), transparent 42%),
+    var(--background);
+}
+
+body::before,
+body::after {
+  position: fixed;
+  z-index: 0;
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow:
+    12vw 17vh 0 1px rgb(255 227 154 / 55%),
+    87vw 22vh 0 0 rgb(255 255 255 / 55%),
+    77vw 68vh 0 1px rgb(255 131 200 / 55%),
+    16vw 77vh 0 0 rgb(255 255 255 / 45%),
+    93vw 83vh 0 1px rgb(255 227 154 / 45%),
+    31vw 11vh 0 0 rgb(255 255 255 / 35%);
+  content: "";
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+body::before {
+  top: 8%;
+  left: 8%;
+}
+
+body::after {
+  right: 9%;
+  bottom: 12%;
+  transform: scale(0.7);
+}
+
+.fireworks {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.celebration {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: min(100% - 2rem, 42rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.celebration.is-building .eyebrow,
+.celebration.is-building .year-caption,
+.celebration.is-building .gift-scene,
+.celebration.is-building .closing-line {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.celebration.is-revealed .eyebrow,
+.celebration.is-revealed .year-caption,
+.celebration.is-revealed .gift-scene,
+.celebration.is-revealed .closing-line {
+  visibility: visible;
+  animation: widget-arrive 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.celebration.is-revealed .year-caption {
+  animation-delay: 150ms;
+}
+
+.celebration.is-revealed .gift-scene {
+  animation-delay: 350ms;
+}
+
+.celebration.is-revealed .closing-line {
+  animation-delay: 600ms;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--gold);
+  font-size: clamp(0.6rem, 2.5vw, 0.78rem);
+  font-weight: 700;
+  letter-spacing: 0.23em;
+  animation: fade-in 800ms 250ms both;
+}
+
+.year-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.35rem 0 0;
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(6rem, 24vw, 11rem);
+  font-weight: 400;
+  letter-spacing: -0.09em;
+  line-height: 1.08;
+  text-shadow: 0 0 32px rgb(255 227 154 / 35%);
+}
+
+.year-digit-slot {
+  position: relative;
+  display: inline-block;
+  width: 0.59em;
+  height: 1.08em;
+}
+
+.year-six,
+.year-seven {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.year-stage.is-exploding .year-six {
+  animation: digit-explode 650ms cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+
+.year-stage.is-2027 .year-six {
+  opacity: 0;
+}
+
+.year-seven {
+  opacity: 0;
+  transform: scale(0.5) rotate(-20deg);
+}
+
+.year-stage.is-2027 .year-seven {
+  animation: digit-arrive 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.year-caption {
+  margin: 0.1rem 0 0;
+  color: #e5d9ed;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
+
+.gift-scene {
+  position: relative;
+  display: grid;
+  width: min(80vw, 19rem);
+  height: clamp(13rem, 34vh, 17rem);
+  margin-top: 0.6rem;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  place-items: center;
+}
+
+.gift-scene:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 0.5rem;
+  border-radius: 1rem;
+}
+
+.gift-scene:hover .gift-bow {
+  filter: brightness(1.2);
+}
+
+.gift {
+  position: relative;
+  z-index: 1;
+  width: clamp(9.5rem, 39vw, 13rem);
+  height: 10.5rem;
+  animation: gift-float 2.6s ease-in-out infinite;
+  filter: drop-shadow(0 1rem 1.7rem rgb(255 77 174 / 22%));
+}
+
+.gift-box {
+  position: absolute;
+  right: 0.4rem;
+  bottom: 1rem;
+  left: 0.4rem;
+  height: 6.5rem;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 32%);
+  border-radius: 0.7rem 0.7rem 1rem 1rem;
+  background: linear-gradient(135deg, #ff86c4 5%, #e84598 55%, #b82778 100%);
+  box-shadow:
+    inset 0.45rem 0 0.8rem rgb(255 255 255 / 17%),
+    inset -0.5rem 0 1rem rgb(77 10 61 / 23%);
+}
+
+.gift-ribbon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2.25rem;
+  background: linear-gradient(90deg, #ffe8a7, #fff5cf 48%, #f5cb68);
+  box-shadow: 0 0 1rem rgb(255 231 157 / 30%);
+  transform: translateX(-50%);
+}
+
+.gift-lid {
+  position: absolute;
+  z-index: 2;
+  top: 2.2rem;
+  right: 0;
+  left: 0;
+  height: 2rem;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 0.55rem;
+  background: linear-gradient(180deg, #ffb4da, #ed5eaa);
+  box-shadow: 0 0.4rem 0.9rem rgb(48 8 41 / 28%);
+  animation: lid-bounce 2.6s ease-in-out infinite;
+}
+
+.gift-lid::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2.25rem;
+  background: linear-gradient(90deg, #ffe8a7, #fff5cf 48%, #f5cb68);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.gift-bow {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% - 0.2rem);
+  left: 50%;
+  width: 3.7rem;
+  height: 2.4rem;
+  background:
+    radial-gradient(ellipse at 19% 68%, #ffe8a7 0 43%, transparent 46%),
+    radial-gradient(ellipse at 81% 68%, #f5cb68 0 43%, transparent 46%);
+  filter: drop-shadow(0 0.2rem 0.2rem rgb(48 8 41 / 22%));
+  transform: translateX(-50%);
+}
+
+.gift-bow::after {
+  position: absolute;
+  top: 1.25rem;
+  left: 50%;
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 50%;
+  background: #fff1c7;
+  content: "";
+  transform: translateX(-50%);
+}
+
+.gift-shadow {
+  position: absolute;
+  right: 0.5rem;
+  bottom: -0.3rem;
+  left: 0.5rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: rgb(3 2 16 / 35%);
+  filter: blur(0.5rem);
+  animation: shadow-pulse 3.2s ease-in-out infinite;
+}
+
+.gift-sparkle {
+  position: absolute;
+  color: var(--gold);
+  font-size: 1.5rem;
+  text-shadow: 0 0 1rem rgb(255 227 154 / 75%);
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.sparkle-one {
+  top: 18%;
+  left: 10%;
+}
+
+.sparkle-two {
+  top: 32%;
+  right: 8%;
+  animation-delay: 650ms;
+}
+
+.sparkle-three {
+  right: 17%;
+  bottom: 13%;
+  font-size: 1rem;
+  animation-delay: 1.2s;
+}
+
+.anniversary-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(100% - 2rem, 34rem);
+  max-height: min(88vh, 44rem);
+  max-height: min(88svh, 44rem);
+  overflow-y: auto;
+  margin: auto;
+  padding: clamp(1.4rem, 5vw, 2.25rem);
+  border: 1px solid rgb(255 227 154 / 38%);
+  border-radius: 1.4rem;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 80% 0%, rgb(255 131 200 / 13%), transparent 48%),
+    linear-gradient(145deg, #251b39, #151020 72%);
+  box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 55%);
+}
+
+.anniversary-dialog[open] {
+  animation: dialog-arrive 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anniversary-dialog::backdrop {
+  background: rgb(7 4 18 / 76%);
+  backdrop-filter: blur(7px);
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dialog-eyebrow {
+  margin: 0;
+  color: var(--gold);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+}
+
+.dialog-close {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 17%);
+  border-radius: 50%;
+  color: #fff;
+  background: rgb(255 255 255 / 7%);
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dialog-close:hover,
+.dialog-close:focus-visible {
+  border-color: var(--pink);
+  outline: none;
+  background: rgb(255 131 200 / 16%);
+}
+
+.anniversary-dialog h2 {
+  margin: 1rem 0 0;
+  color: var(--pink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.65rem, 7vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.dialog-description {
+  margin: 0.65rem 0 1.35rem;
+  color: #ded3e7;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.memory-mural {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: clamp(7.5rem, 23vw, 10.5rem);
+  gap: 0.8rem;
+  margin: 1.25rem 0 1.4rem;
+  padding: 0.25rem;
+}
+
+.mural-photo {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  border: 4px solid rgb(255 255 255 / 94%);
+  border-radius: 0.8rem;
+  padding: 0;
+  color: #fff;
+  background: #2a2036;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 0.75rem 1.35rem rgb(0 0 0 / 24%);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.mural-photo:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.mural-photo:nth-child(1) {
+  transform: rotate(-1.2deg);
+}
+
+.mural-photo:nth-child(2) {
+  transform: rotate(1.1deg);
+}
+
+.mural-photo:nth-child(3) {
+  transform: rotate(0.8deg);
+}
+
+.mural-photo:nth-child(4) {
+  transform: rotate(-1deg);
+}
+
+.mural-photo:hover {
+  z-index: 1;
+  box-shadow: 0 1rem 1.8rem rgb(0 0 0 / 38%);
+  transform: scale(1.025) rotate(0);
+}
+
+.mural-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mural-photo:nth-child(1) img {
+  object-position: center 58%;
+}
+
+.mural-photo:nth-child(2) img {
+  object-position: center 44%;
+}
+
+.mural-photo:nth-child(3) img {
+  object-position: center 38%;
+}
+
+.mural-photo:nth-child(4) img {
+  object-position: center 45%;
+}
+
+.mural-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 1.5rem 0.55rem 0.5rem;
+  color: #fff;
+  background: linear-gradient(transparent, rgb(15 9 27 / 78%));
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.65rem, 2.5vw, 0.78rem);
+  line-height: 1.25;
+  text-align: center;
+  text-shadow: 0 1px 5px rgb(0 0 0 / 45%);
+}
+
+.photo-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(100% - 2rem, 28rem);
+  max-height: min(88vh, 40rem);
+  max-height: min(88svh, 40rem);
+  overflow-y: auto;
+  margin: auto;
+  border: 1px solid rgb(255 227 154 / 42%);
+  border-radius: 1.25rem;
+  padding: 0;
+  color: #fff;
+  background: #171020;
+  box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 60%);
+}
+
+.photo-dialog[open] {
+  animation: photo-dialog-arrive 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.photo-dialog::backdrop {
+  background: rgb(7 4 18 / 82%);
+  backdrop-filter: blur(9px);
+}
+
+.photo-detail {
+  position: relative;
+}
+
+.photo-detail-close {
+  position: absolute;
+  z-index: 1;
+  top: 0.8rem;
+  right: 0.8rem;
+  border-color: rgb(255 255 255 / 55%);
+  background: rgb(17 11 29 / 72%);
+}
+
+.photo-detail-image {
+  display: block;
+  width: 100%;
+  height: min(58svh, 30rem);
+  object-fit: contain;
+  background: #100b18;
+}
+
+.photo-detail-copy {
+  padding: 1.15rem 1.4rem 1.5rem;
+}
+
+.photo-detail-copy h3 {
+  margin: 0;
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.35rem, 5vw, 1.8rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.photo-detail-copy p {
+  margin: 0.55rem 0 0;
+  color: #ded3e7;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.closing-line {
+  margin: 0.2rem 0 0;
+  color: rgb(236 225 244 / 74%);
+  font-size: 0.86rem;
+  letter-spacing: 0.1em;
+  animation: fade-in 1s 700ms both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes widget-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dialog-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.8rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes photo-dialog-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes digit-explode {
+  0% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1) rotate(0);
+  }
+  45% {
+    opacity: 1;
+    filter: blur(1px);
+    transform: scale(1.45) rotate(-12deg);
+  }
+  100% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale(2.4) rotate(24deg);
+  }
+}
+
+@keyframes digit-arrive {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-24deg);
+    text-shadow: 0 0 0 transparent;
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.15) rotate(6deg);
+    text-shadow: 0 0 38px rgb(255 227 154 / 75%);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+    text-shadow: 0 0 32px rgb(255 227 154 / 35%);
+  }
+}
+
+@keyframes gift-float {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  25% { transform: translateY(-0.9rem) rotate(0); }
+  50% { transform: translateY(-1.25rem) rotate(4deg); }
+  75% { transform: translateY(-0.6rem) rotate(0); }
+}
+
+@keyframes lid-bounce {
+  0%, 30%, 50%, 100% { transform: translateY(0) rotate(0); }
+  38% { transform: translateY(-1.25rem) rotate(-9deg); }
+  44% { transform: translateY(-0.75rem) rotate(5deg); }
+}
+
+@keyframes shadow-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.82); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.4; transform: scale(0.7) rotate(0); }
+  50% { opacity: 1; transform: scale(1.15) rotate(20deg); }
+}
+
+@media (max-height: 650px) {
+  .celebration {
+    padding: 1rem 0;
+  }
+
+  .year-stage {
+    font-size: clamp(5rem, 19vh, 8rem);
+  }
+
+  .gift-scene {
+    height: clamp(10rem, 29vh, 13rem);
+    margin-top: 0.2rem;
+  }
+
+  .gift {
+    width: 8.5rem;
+    height: 8.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .celebration {
+    width: min(100% - 1.25rem, 42rem);
+    padding: 1.25rem 0;
+  }
+
+  .eyebrow {
+    letter-spacing: 0.15em;
+  }
+
+  .year-stage {
+    font-size: clamp(5.5rem, 27vw, 8rem);
+  }
+
+  .closing-line {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .celebration.is-revealed .eyebrow,
+  .celebration.is-revealed .year-caption,
+  .celebration.is-revealed .gift-scene,
+  .celebration.is-revealed .closing-line {
+    animation-delay: 0s;
+  }
+}

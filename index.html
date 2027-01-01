@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100b24">
+    <meta
+      name="description"
+      content="Una celebración de Año Nuevo con fuegos artificiales en forma de corazón."
+    >
+    <title>¡Feliz Año Nuevo!</title>
+    <link rel="stylesheet" href="static/styles.css">
+    <script src="static/script.js" defer></script>
+  </head>
+  <body>
+    <canvas class="fireworks" aria-hidden="true"></canvas>
+    <main class="celebration is-building">
+      <p class="eyebrow">✦ FELIZ AÑO NUEVO MAYE ✦</p>
+      <div
+        class="year-stage"
+        id="year-stage"
+        aria-label="Año 2026"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <span>202</span>
+        <span class="year-digit-slot">
+          <span class="year-six" id="year-six">6</span>
+          <span class="year-seven" id="year-seven" aria-hidden="true">7</span>
+        </span>
+      </div>
+      <p class="year-caption">Este año será increible junto a ti.</p>
+
+      <button
+        class="gift-scene"
+        type="button"
+        aria-label="Abrir el regalo"
+        aria-haspopup="dialog"
+        aria-controls="anniversary-dialog"
+      >
+        <span class="gift-sparkle sparkle-one" aria-hidden="true">✦</span>
+        <span class="gift-sparkle sparkle-two" aria-hidden="true">✧</span>
+        <span class="gift-sparkle sparkle-three" aria-hidden="true">✦</span>
+        <div class="gift">
+          <div class="gift-lid">
+            <span class="gift-bow" aria-hidden="true"></span>
+          </div>
+          <div class="gift-box">
+            <span class="gift-ribbon" aria-hidden="true"></span>
+          </div>
+          <span class="gift-shadow" aria-hidden="true"></span>
+        </div>
+      </button>
+
+      <p class="closing-line">Que todo lo que te propongas lo puedas conseguir.</p>
+    </main>
+
+    <dialog
+      class="anniversary-dialog"
+      id="anniversary-dialog"
+      aria-labelledby="dialog-title"
+      aria-describedby="dialog-description"
+    >
+      <div class="dialog-header">
+        <p class="dialog-eyebrow">Hermosas fotos</p>
+        <button class="dialog-close" type="button" aria-label="Cerrar ventana">×</button>
+      </div>
+      <h2 id="dialog-title">¡Feliz aniversario Mayee!</h2>
+      <p class="dialog-description" id="dialog-description">
+        Un pequeño colash que hice de ti , espero te guste.
+      </p>
+
+      <section class="memory-mural" aria-label="Mural de nuestros recuerdos">
+        <button
+          class="mural-photo"
+          type="button"
+          aria-label="Ver recuerdo: Una hermosa y tierna sonrisa"
+          aria-haspopup="dialog"
+          aria-controls="photo-dialog"
+          data-title="Una hermosa y tierna sonrisa"
+          data-description="Cuando te vi asi , con esa diadema me dio mucha ternura y me senti especial porque pude verte así"
+        >
+          <img src="static/fotos/imagen_0.jpg" alt="Selfie con una diadema navideña">
+          <span class="mural-caption">Una mujer muy tierna</span>
+        </button>
+        <button
+          class="mural-photo"
+          type="button"
+          aria-label="Ver recuerdo: La primera foto?"
+          aria-haspopup="dialog"
+          aria-controls="photo-dialog"
+          data-title="La primera foto?"
+          data-description="Esta es una de las primeras fotos que me mandaste de ti y eso que no te gustan tomarte fotos , me senti feliz de verte , te ves hermosa :)"
+        >
+          <img src="static/fotos/imagen_4.webp" alt="Retrato con un corazón rosa dibujado">
+          <span class="mural-caption">Una foto pionera</span>
+        </button>
+        <button
+          class="mural-photo"
+          type="button"
+          aria-label="Ver recuerdo: Un hermoso dia con Maye"
+          aria-haspopup="dialog"
+          aria-controls="photo-dialog"
+          data-title="Un hermoso dia con Maye"
+          data-description="Uno de los primeros dias donde pasamos tiempo de calidad en llamada porque tenias dia libre ... fue hermoso posdata te ves hermosa Maye"
+        >
+          <img src="static/fotos/imagen_9.png" alt="Retrato sonriente durante una videollamada">
+          <span class="mural-caption">Uno de los mejores dias</span>
+        </button>
+        <button
+          class="mural-photo"
+          type="button"
+          aria-label="Ver recuerdo: Tu y yo ... que mas necesito"
+          aria-haspopup="dialog"
+          aria-controls="photo-dialog"
+          data-title="Tu y yo ... que mas necesito"
+          data-description="Cuando duermes te ves muy hermosha y tierna , me gustaria besarte la frente y decirte buenas noches "
+        >
+          <img src="static/fotos/imagen_12.png" alt="Un momento tranquilo bajo una manta">
+          <span class="mural-caption">Un dulce sueño</span>
+        </button>
+      </section>
+    </dialog>
+
+    <dialog
+      class="photo-dialog"
+      id="photo-dialog"
+      aria-labelledby="photo-dialog-title"
+      aria-describedby="photo-dialog-description"
+    >
+      <div class="photo-detail">
+        <button class="dialog-close photo-detail-close" type="button" aria-label="Cerrar recuerdo">×</button>
+        <img class="photo-detail-image" id="photo-detail-image" src="" alt="">
+        <div class="photo-detail-copy">
+          <h3 id="photo-dialog-title"></h3>
+          <p id="photo-dialog-description"></p>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
